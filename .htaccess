@@ -1,0 +1,14 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# If the server document root points to the project root,
+# route requests to /public while keeping friendly URLs.
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -d
+RewriteRule ^(.*)$ public/$1 [L]
+
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]
