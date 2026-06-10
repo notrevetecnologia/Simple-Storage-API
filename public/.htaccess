@@ -1,0 +1,21 @@
+Options -Indexes
+RewriteEngine On
+
+# Keep Authorization header available to PHP behind Apache/reverse proxies.
+SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
+CGIPassAuth On
+
+RewriteRule ^health/?$ health.php [L]
+RewriteRule ^about/?$ about.php [L]
+RewriteRule ^docs/?$ docs.php [L]
+RewriteRule ^pro/?$ pro.php [L]
+
+RewriteRule ^buckets/?$ buckets.php [QSA,L]
+RewriteRule ^buckets/(.*)$ buckets.php?_path=$1 [QSA,L]
+
+RewriteRule ^upload/?$ upload.php [QSA,L]
+
+RewriteRule ^files/?$ files-list.php [QSA,L]
+RewriteRule ^files/(.*)$ files.php?_path=$1 [QSA,L]
+
+RewriteRule ^storage/(.*)$ storage.php?_path=$1 [QSA,L]

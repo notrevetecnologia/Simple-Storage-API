@@ -1,0 +1,7 @@
+.env
+config/tokens.php
+storage/
+public/uploads/*
+!public/uploads/.htaccess
+.DS_Store
+Thumbs.db
