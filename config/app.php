@@ -32,8 +32,10 @@ return [
     'app_name' => getenv('APP_NAME') ?: 'Simple Storage API',
     'timezone' => getenv('APP_TIMEZONE') ?: 'UTC',
     'master_token' => getenv('APP_MASTER_TOKEN') ?: 'change-this-master-token',
-    'storage_root' => getenv('STORAGE_ROOT') ?: (__DIR__ . '/../storage/files'),
-    'data_root' => getenv('DATA_ROOT') ?: (__DIR__ . '/../storage/data'),
+    // Local storage is created automatically under ./storage.
+    // Docker Compose persists this directory with a volume.
+    'storage_root' => (__DIR__ . '/../storage/files'),
+    'data_root' => (__DIR__ . '/../storage/data'),
 
     // Upload policy: accept everything by default, with a security blocklist and size limits.
     'upload_max_size' => $int('UPLOAD_MAX_SIZE', 100 * 1024 * 1024),

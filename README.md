@@ -21,7 +21,7 @@ O **Simple Storage API** é uma versão Community/Self-hosted para quem precisa 
 
 O projeto foi pensado para ser simples, portátil e fácil de subir.
 
-A aplicação detecta automaticamente o domínio onde está instalada, então não é necessário configurar `APP_URL`.
+A aplicação detecta automaticamente o domínio onde está instalada, então não é necessário configurar `APP_URL`. A pasta local `./storage` é criada automaticamente para guardar arquivos e dados dos buckets.
 
 ---
 
@@ -37,7 +37,7 @@ https://storage.notreve.com.br
 ### Community Edition
 
 - Self-hosted
-- Armazenamento em disco local
+- Armazenamento em disco local na pasta `./storage`
 - Token master no `.env`
 - Buckets locais
 - Tokens por bucket

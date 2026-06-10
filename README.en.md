@@ -32,7 +32,7 @@ https://storage.notreve.com.br
 ### Community Edition
 
 - Self-hosted
-- Local disk storage
+- Local disk storage under `./storage`
 - Master token in `.env`
 - Local buckets
 - Bucket tokens
@@ -104,7 +104,7 @@ http://localhost:8080
 
 The home page lets you create buckets, test uploads, list files and delete files from your browser.
 
-The application detects its current domain automatically, so there is no need to configure `APP_URL`.
+The application detects its current domain automatically, so there is no need to configure `APP_URL`. The local `./storage` directory is created automatically to store files and bucket data.
 
 ---
 
